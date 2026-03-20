@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz sobre Dengue</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Logos Header -->
+        <div class="header-logos">
+            <img src="ifrj logo.jpg" alt="Logo IFRJ" class="logo-ifrj">
+            <img src="logo_saude.png" alt="Logo Multiplicando Saúde" class="logo-multiplicando">
+        </div>
+
+        <!-- Carrossel de Capa -->
+        <div id="carousel" class="carousel hidden">
+            <div class="carousel-intro">
+                <h2>Bem-vindo ao Quiz sobre Dengue!</h2>
+                <p>Teste seus conhecimentos sobre dengue, seus sintomas, transmissão e prevenção. Este quiz foi desenvolvido para conscientizar sobre a importância de combater o mosquito Aedes aegypti e proteger a saúde pública.</p>
+            </div>
+            
+            <div class="carousel-content">
+                <div class="slide active">
+                    <img src="dengue.png" alt="Dengue Slide 1">
+                    <h2>O que é Dengue?</h2>
+                    <p>A dengue é uma doença viral transmitida pelo mosquito Aedes aegypti</p>
+                </div>
+                <div class="slide">
+                    <h2>Sintomas da Dengue</h2>
+                    <img src="sintomas.png.png" alt="Sintomas da Dengue">
+                    <p>Febre alta, dor de cabeça, dor nos olhos, corpo e articulações</p>
+                </div>
+                <div class="slide">
+                    <h2>Prevenção</h2>
+                    <img src="prevenção.png" alt="Prevenção da Dengue">
+                    <p>Use repelente, telas, evite água parada e mantenha ambientes limpos</p>
+                </div>
+            </div>
+            <div class="carousel-controls">
+                <button class="prev-slide" onclick="prevSlide()">❮</button>
+                <div class="slide-indicators">
+                    <span class="dot active" onclick="currentSlide(0)"></span>
+                    <span class="dot" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                </div>
+                <button class="next-slide" onclick="nextSlide()">❯</button>
+            </div>
+            <button class="start-quiz-btn" onclick="startQuiz()">Iniciar Quiz</button>
+        </div>
+
+        <!-- Quiz -->
+        <div id="quiz" class="quiz hidden">
+            <div class="quiz-header">
+                <h1>Quiz sobre Dengue</h1>
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <p id="questionNumber">Pergunta 1 de 5</p>
+            </div>
+
+            <div class="question-container">
+                <h2 id="question"></h2>
+                <div id="options" class="options"></div>
+            </div>
+
+            <div class="button-group">
+                <button id="prevBtn" class="btn-nav" onclick="previousQuestion()">← Anterior</button>
+                <button id="nextBtn" class="btn-nav" onclick="nextQuestion()">Próxima →</button>
+            </div>
+        </div>
+
+        <!-- Resultados -->
+        <div id="results" class="results hidden">
+            <div class="results-content">
+                <h1>Seus Resultados!</h1>
+                <div class="score-circle">
+                    <span id="score"></span>
+                </div>
+                <p id="resultMessage"></p>
+                
+                <!-- Seção de Compartilhamento -->
+                <div class="share-section">
+                    <h3>Compartilhe seus Resultados!</h3>
+                    <div class="share-buttons">
+                        <button class="share-btn whatsapp" onclick="shareWhatsApp()">
+                            <span>📱 WhatsApp</span>
+                        </button>
+                        <button class="share-btn facebook" onclick="shareFacebook()">
+                            <span>👍 Facebook</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- QR Code e Referências -->
+                <div class="qr-references-section">
+                    <div class="qr-container">
+                        <h3>Digitalize o Código</h3>
+                        <div id="qr-code-container" class="qr-code"></div>
+                    </div>
+                    <button class="btn-references" onclick="openDengueSites()">📚 Saiba Mais - Referências</button>
+                </div>
+                
+                <button class="btn-restart" onclick="restartQuiz()">Fazer o Quiz Novamente</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

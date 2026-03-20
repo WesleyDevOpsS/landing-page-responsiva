@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code - Quiz sobre Dengue</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        #qrcode {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        #qrcode canvas {
+            border: 3px solid #667eea;
+            border-radius: 10px;
+            padding: 10px;
+            background: white;
+        }
+
+        .link-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #eee;
+        }
+
+        .link-section p {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 12px;
+            word-break: break-all;
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #764ba2;
+        }
+
+        .info {
+            background: #e8f4f8;
+            color: #0277bd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 14px;
+            border-left: 4px solid #0277bd;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            #qrcode canvas {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Quiz sobre Dengue</h1>
+        <p class="subtitle">Escaneie o código QR para acessar o quiz</p>
+        
+        <div id="qrcode"></div>
+        
+        <div class="link-section">
+            <p>Link do quiz:</p>
+            <p id="link-text"></p>
+        </div>
+
+        <div class="button-group">
+            <button onclick="printQRCode()">🖨️ Imprimir</button>
+            <button onclick="downloadQRCode()">⬇️ Baixar</button>
+        </div>
+
+        <div class="info">
+            💡 Dica: Escaneie o código QR com seu smartphone para acessar o quiz sobre dengue!
+        </div>
+    </div>
+
+    <script>
+        // Definir o link do quiz
+        const quizLink = window.location.origin + window.location.pathname.replace('qr-code.html', 'index.html');
+        document.getElementById('link-text').textContent = quizLink;
+
+        // Gerar QR Code
+        new QRCode(document.getElementById('qrcode'), {
+            text: quizLink,
+            width: 300,
+            height: 300,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+        // Função para imprimir o QR Code
+        function printQRCode() {
+            const printWindow = window.open('', '', 'height=500,width=500');
+            const qrCanvas = document.querySelector('#qrcode canvas');
+            const qrImage = qrCanvas.toDataURL('image/png');
+            
+            printWindow.document.write('<html><head><title>QR Code - Quiz sobre Dengue</title></head><body>');
+            printWindow.document.write('<div style="text-align: center; padding: 20px;">');
+            printWindow.document.write('<h1>Quiz sobre Dengue</h1>');
+            printWindow.document.write('<img src="' + qrImage + '" style="border: 3px solid black; padding: 10px;"><br>');
+            printWindow.document.write('<p>Escaneie o código QR para acessar o quiz</p>');
+            printWindow.document.write('</div></body></html>');
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // Função para baixar o QR Code
+        function downloadQRCode() {
+            const qrCanvas = document.querySelector('#qrcode canvas');
+            const link = document.createElement('a');
+            link.href = qrCanvas.toDataURL('image/png');
+            link.download = 'qr-code-quiz-dengue.png';
+            link.click();
+        }
+    </script>
+</body>
+</html>
